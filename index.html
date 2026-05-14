@@ -537,7 +537,7 @@
         <button class="ctrl-btn" id="next-btn" onclick="nextVideo()" title="Next">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
-        <span class="ctrl-vid-info">Lab <em id="ctrl-num">1</em> of 3</span>
+        <span class="ctrl-vid-info">Lab <em id="ctrl-num">1</em> of <span id="ctrl-total">8</span></span>
       </div>
       <label class="autoplay-toggle">
         <span>Autoplay</span>
@@ -559,7 +559,7 @@
   <div class="sidebar">
     <div class="sidebar-header">
       <span class="sidebar-title">Lab Sessions</span>
-      <span class="sidebar-count"><em id="watched-count">0</em> / 3 done</span>
+      <span class="sidebar-count"><em id="watched-count">0</em> / <span id="sidebar-total">8</span> done</span>
     </div>
 
     <!-- Channel subscribe card -->
@@ -600,11 +600,16 @@ const VIDEOS = [
   { id:'XHrkx0vvYL4', title:'CCN Lab Session 1' },
   { id:'T9vKUFKoves', title:'CCN Lab Session 2' },
   { id:'nfagpwEXMc4', title:'CCN Lab Session 3' },
+  { id:'M-Xaa6sKCJY', title:'CCN Lab Session 4' },
+  { id:'4uvZuT82Zt0', title:'CCN Lab Session 5' },
+  { id:'7QKEbkRUdjM', title:'CCN Lab Session 6' },
+  { id:'KMZdF0VP_xE', title:'CCN Lab Session 7' },
+  { id:'VeMss8Stlz8', title:'CCN Lab Session 8' },
 ];
 
 /* ════════ FETCH REAL YOUTUBE TITLES ════════ */
 async function fetchRealTitles(){
-  const cacheKey = 'ccn_titles_v1';
+  const cacheKey = 'ccn_titles_v2';
   const cached = localStorage.getItem(cacheKey);
   if(cached){
     try{
@@ -758,7 +763,7 @@ function updateUI(){
   const w   = st.watched.length;
   const pct = (w/VIDEOS.length*100).toFixed(1);
   EL.navFill.style.width  = pct+'%';
-  EL.navCount.textContent = w+'/3';
+  EL.navCount.textContent = w+'/'+VIDEOS.length;
   EL.watchedCt.textContent= w;
   if(w===VIDEOS.length) EL.complete.classList.add('show');
 
