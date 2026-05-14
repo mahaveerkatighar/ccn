@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COMPUTER COMMUNICATION NETWORKS LABORATORY</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Outfit',sans-serif;
+      background:#060b16;
+      color:white;
+      min-height:100vh;
+    }
+
+    .topbar{
+      width:100%;
+      height:70px;
+      background:#0c1324;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 30px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .logo{
+      font-size:20px;
+      font-weight:700;
+      color:#4da3ff;
+    }
+
+    .logo span{
+      color:#ffd54a;
+    }
+
+    .course-badge{
+      background:rgba(77,163,255,0.12);
+      color:#4da3ff;
+      padding:8px 16px;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .container{
+      max-width:1400px;
+      margin:auto;
+      padding:25px;
+      display:flex;
+      gap:20px;
+    }
+
+    .player-section{
+      flex:1;
+    }
+
+    .video-title{
+      font-size:26px;
+      font-weight:700;
+      margin-bottom:20px;
+      line-height:1.4;
+    }
+
+    .video-container{
+      width:100%;
+      aspect-ratio:16/9;
+      background:black;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    iframe{
+      width:100%;
+      height:100%;
+      border:none;
+    }
+
+    .controls{
+      margin-top:20px;
+      display:flex;
+      gap:15px;
+    }
+
+    button{
+      padding:12px 22px;
+      border:none;
+      border-radius:10px;
+      background:#16213b;
+      color:white;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#2458a6;
+    }
+
+    .tip-box{
+      margin-top:25px;
+      background:#10192e;
+      border-left:4px solid #4da3ff;
+      padding:18px;
+      border-radius:12px;
+      color:#c9d6f2;
+      line-height:1.7;
+    }
+
+    .playlist{
+      width:330px;
+      background:#0c1324;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:18px;
+      height:fit-content;
+    }
+
+    .playlist h2{
+      font-size:18px;
+      margin-bottom:20px;
+      color:#ffd54a;
+    }
+
+    .playlist-item{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-bottom:10px;
+      background:#121b31;
+      border:1px solid transparent;
+    }
+
+    .playlist-item:hover{
+      border-color:#4da3ff;
+      transform:translateY(-2px);
+    }
+
+    .playlist-item.active{
+      background:#1a2a4a;
+      border-color:#4da3ff;
+    }
+
+    .thumb{
+      width:90px;
+      height:55px;
+      border-radius:8px;
+      overflow:hidden;
+      flex-shrink:0;
+    }
+
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .playlist-title{
+      font-size:13px;
+      line-height:1.5;
+      color:#d9e6ff;
+      font-weight:500;
+    }
+
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      color:#7f8fb2;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .playlist{
+        width:100%;
+      }
+
+      .video-title{
+        font-size:20px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="logo">
+      COMPUTER <span>COMMUNICATION NETWORKS LAB</span>
+    </div>
+
+    <div class="course-badge">
+      CCN Laboratory
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="player-section">
+
+      <div class="video-title" id="videoTitle">
+        Configure Network using Link State Routing Protocol
+      </div>
+
+      <div class="video-container">
+        <iframe
+          id="videoPlayer"
+          src="https://www.youtube.com/embed/XHrkx0vvYL4"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="controls">
+        <button onclick="previousVideo()">⏮ Previous</button>
+        <button onclick="nextVideo()">⏭ Next</button>
+      </div>
+
+      <div class="tip-box">
+        <strong>Lab Tip:</strong>
+        Practice routing protocol configurations after watching each experiment video for better understanding.
+      </div>
+
+      <div class="footer">
+        Developed for COMPUTER COMMUNICATION NETWORKS LABORATORY
+      </div>
+
+    </div>
+
+    <div class="playlist">
+
+      <h2>Laboratory Playlist</h2>
+
+      <div class="playlist-item active" onclick="loadVideo(0,this)">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/XHrkx0vvYL4/mqdefault.jpg">
+        </div>
+
+        <div class="playlist-title">
+          Configure Network using Link State Routing Protocol
+        </div>
+      </div>
+
+      <div class="playlist-item" onclick="loadVideo(1,this)">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/T9vKUFKoves/mqdefault.jpg">
+        </div>
+
+        <div class="playlist-title">
+          Configure Network using Distance Vector Routing Protocol
+        </div>
+      </div>
+
+      <div class="playlist-item" onclick="loadVideo(2,this)">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/nfagpwEXMc4/mqdefault.jpg">
+        </div>
+
+        <div class="playlist-title">
+          TCP / FTP / HTTP / Email Configuration
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const videos = [
+
+      {
+        id:"XHrkx0vvYL4",
+        title:"Configure Network using Link State Routing Protocol"
+      },
+
+      {
+        id:"T9vKUFKoves",
+        title:"Configure Network using Distance Vector Routing Protocol"
+      },
+
+      {
+        id:"nfagpwEXMc4",
+        title:"TCP / FTP / HTTP / Email Configuration"
+      }
+
+    ];
+
+    let currentIndex = 0;
+
+    const player = document.getElementById("videoPlayer");
+    const title = document.getElementById("videoTitle");
+
+    function loadVideo(index, element){
+
+      currentIndex = index;
+
+      player.src = `https://www.youtube.com/embed/${videos[index].id}`;
+
+      title.innerText = videos[index].title;
+
+      document.querySelectorAll(".playlist-item").forEach(item=>{
+        item.classList.remove("active");
+      });
+
+      if(element){
+        element.classList.add("active");
+      }else{
+        document.querySelectorAll(".playlist-item")[index].classList.add("active");
+      }
+
+    }
+
+    function nextVideo(){
+
+      currentIndex++;
+
+      if(currentIndex >= videos.length){
+        currentIndex = 0;
+      }
+
+      loadVideo(currentIndex);
+
+    }
+
+    function previousVideo(){
+
+      currentIndex--;
+
+      if(currentIndex < 0){
+        currentIndex = videos.length - 1;
+      }
+
+      loadVideo(currentIndex);
+
+    }
+
+  </script>
+
+</body>
+</html>
