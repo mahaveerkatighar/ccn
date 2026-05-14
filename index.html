@@ -168,6 +168,18 @@
     }
     #yt-player{position:absolute;inset:0;width:100%;height:100%;border:none;}
 
+    /* ══ PREVIEW TIMER BADGE ══ */
+    #preview-badge{
+      position:absolute;top:10px;right:12px;z-index:9;
+      background:rgba(7,9,15,0.78);backdrop-filter:blur(8px);
+      border:1px solid rgba(240,165,0,0.30);border-radius:99px;
+      padding:4px 11px;display:flex;align-items:center;gap:6px;
+      font-size:11px;font-weight:700;color:var(--accent);
+      pointer-events:none;transition:opacity .4s;
+    }
+    #preview-badge.hidden{opacity:0;}
+    #preview-badge .pbdot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:sdot-pulse 1s ease-in-out infinite;}
+
     /* ══ LOCK OVERLAY ══ */
     #lock-overlay{
       position:absolute;inset:0;z-index:10;
@@ -466,6 +478,12 @@
     <div class="player-shell">
       <iframe id="yt-player" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
+      <!-- PREVIEW TIMER BADGE -->
+      <div id="preview-badge" class="hidden">
+        <span class="pbdot"></span>
+        <span id="preview-sec">1:00</span> preview left
+      </div>
+
       <!-- LOCK OVERLAY -->
       <div id="lock-overlay">
         <p class="lock-ornament">Access Required</p>
@@ -477,8 +495,8 @@
             <line x1="32" y1="47" x2="32" y2="52" stroke="#f0a500" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </div>
-        <p class="lock-title">Your free lab is used up!</p>
-        <p class="lock-desc">Subscribe to <strong>@mahaveerkatighar</strong> on YouTube — it's free — to unlock all 3 CCN lab sessions.</p>
+        <p class="lock-title">Your 1-minute preview is over!</p>
+        <p class="lock-desc">Subscribe to <strong>@mahaveerkatighar</strong> on YouTube — it's free — to watch the full CCN lab sessions.</p>
         <div class="steps-row">
           <div class="step active" id="step1"><div class="step-num">1</div><span>Click Subscribe</span></div>
           <div class="step-line"></div>
@@ -573,8 +591,9 @@
 
 <script>
 /* ════════ CONFIG ════════ */
-const FREE_LIMIT   = 1;
-const UNLOCK_DELAY = 20000;
+const FREE_LIMIT    = 999;   // disabled — timer-based lock only
+const UNLOCK_DELAY  = 20000; // 20 s subscribe wait
+const PREVIEW_SEC   = 60;    // free preview per video (seconds)
 
 /* ════════ CCN LAB VIDEOS ════════ */
 const VIDEOS = [
@@ -636,6 +655,43 @@ let st               = load();
 let countdownRunning = false;
 let autoplay         = true;
 
+/* ── Per-video 1-minute preview timer ── */
+let previewTimer     = null;
+let previewSecsLeft  = PREVIEW_SEC;
+let previewActive    = false;
+
+function startPreviewTimer(){
+  clearPreviewTimer();
+  if(st.subscribed){ EL.prevBadge.classList.add('hidden'); return; }
+  previewSecsLeft = PREVIEW_SEC;
+  previewActive   = true;
+  EL.prevBadge.classList.remove('hidden');
+  updatePreviewBadge();
+  previewTimer = setInterval(()=>{
+    if(!previewActive) return;
+    previewSecsLeft--;
+    updatePreviewBadge();
+    if(previewSecsLeft <= 0){
+      clearPreviewTimer();
+      EL.prevBadge.classList.add('hidden');
+      showLock();
+      const v = VIDEOS[st.idx];
+      EL.iframe.src = `https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0&modestbranding=1&controls=1`;
+    }
+  }, 1000);
+}
+
+function updatePreviewBadge(){
+  const m = Math.floor(previewSecsLeft/60);
+  const s = previewSecsLeft % 60;
+  EL.prevSec.textContent = m+':'+(s<10?'0':'')+s;
+}
+
+function clearPreviewTimer(){
+  if(previewTimer){ clearInterval(previewTimer); previewTimer=null; }
+  previewActive = false;
+}
+
 function isGated(i){ return !st.subscribed && !st.watched.includes(i) && st.watched.length >= FREE_LIMIT; }
 
 /* ════════ ELEMENTS ════════ */
@@ -658,6 +714,8 @@ const EL = {
   complete:  document.getElementById('sidebar-complete'),
   tip:       document.getElementById('study-tip'),
   autoTrk:   document.getElementById('autoplay-track'),
+  prevBadge: document.getElementById('preview-badge'),
+  prevSec:   document.getElementById('preview-sec'),
 };
 
 /* ════════ RENDER PLAYLIST ════════ */
@@ -718,10 +776,13 @@ function updateUI(){
 /* ════════ LOAD VIDEO ════════ */
 function loadVideo(i, ap){
   st.idx = i; save();
+  clearPreviewTimer();
+  countdownRunning = false;          // reset subscribe countdown for new video
   const v = VIDEOS[i];
   EL.iframe.src = `https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0&modestbranding=1&controls=1${ap?'&autoplay=1':''}`;
-  if(isGated(i)){ showLock(); } else { EL.overlay.classList.remove('visible'); }
+  EL.overlay.classList.remove('visible');
   updateUI();
+  if(!st.subscribed) startPreviewTimer();
 }
 
 function selectVideo(i){
@@ -787,6 +848,7 @@ function handleUnlockClick(){
   EL.unlockBtn.classList.add('checking');
   setTimeout(()=>{
     st.subscribed=true; save();
+    clearPreviewTimer();
     EL.unlockBtn.classList.remove('checking');
     EL.unlockBtn.classList.add('btn-unlocked');
     EL.unlockBtn.querySelector('.btn-text-idle').textContent='🎉 Unlocked! Enjoy all labs!';
@@ -795,7 +857,7 @@ function handleUnlockClick(){
     setTimeout(()=>{
       EL.overlay.classList.remove('visible');
       const v=VIDEOS[st.idx];
-      EL.iframe.src=`https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0&modestbranding=1&controls=1&autoplay=1`;
+      EL.iframe.src=`https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0&modestbranding=1&controls=1&autoplay=1&start=${PREVIEW_SEC}`;
       updateUI();
     },900);
   },1800);
