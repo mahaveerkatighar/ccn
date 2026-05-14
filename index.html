@@ -1,364 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>COMPUTER COMMUNICATION NETWORKS LABORATORY</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+<title>COMPUTER COMMUNICATION NETWORKS LABORATORY</title>
 
-    body{
-      font-family:'Outfit',sans-serif;
-      background:#060b16;
-      color:white;
-      min-height:100vh;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
 
-    .topbar{
-      width:100%;
-      height:70px;
-      background:#0c1324;
-      border-bottom:1px solid rgba(255,255,255,0.08);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 30px;
-      position:sticky;
-      top:0;
-      z-index:100;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    .logo{
-      font-size:20px;
-      font-weight:700;
-      color:#4da3ff;
-    }
+<style>
 
-    .logo span{
-      color:#ffd54a;
-    }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    .course-badge{
-      background:rgba(77,163,255,0.12);
-      color:#4da3ff;
-      padding:8px 16px;
-      border-radius:30px;
-      font-size:13px;
-      font-weight:600;
-    }
+body{
+  font-family:'Outfit',sans-serif;
+  background:#060b16;
+  color:white;
+  min-height:100vh;
+}
 
-    .container{
-      max-width:1400px;
-      margin:auto;
-      padding:25px;
-      display:flex;
-      gap:20px;
-    }
+.topbar{
+  width:100%;
+  height:70px;
+  background:#0c1324;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
 
-    .player-section{
-      flex:1;
-    }
+.logo{
+  font-size:22px;
+  font-weight:700;
+  color:#4da3ff;
+}
 
-    .video-title{
-      font-size:26px;
-      font-weight:700;
-      margin-bottom:20px;
-      line-height:1.4;
-    }
+.logo span{
+  color:#ffd54a;
+}
 
-    .video-container{
-      width:100%;
-      aspect-ratio:16/9;
-      background:black;
-      border-radius:18px;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,0.08);
-      box-shadow:0 10px 40px rgba(0,0,0,0.4);
-    }
+.badge{
+  background:rgba(77,163,255,0.12);
+  color:#4da3ff;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+}
 
-    iframe{
-      width:100%;
-      height:100%;
-      border:none;
-    }
+.container{
+  max-width:1400px;
+  margin:auto;
+  padding:25px;
+  display:flex;
+  gap:25px;
+}
 
-    .controls{
-      margin-top:20px;
-      display:flex;
-      gap:15px;
-    }
+.player-section{
+  flex:1;
+}
 
-    button{
-      padding:12px 22px;
-      border:none;
-      border-radius:10px;
-      background:#16213b;
-      color:white;
-      cursor:pointer;
-      font-size:14px;
-      font-weight:600;
-      transition:0.3s;
-    }
+.video-title{
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:20px;
+  line-height:1.5;
+}
 
-    button:hover{
-      background:#2458a6;
-    }
+.video-container{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:18px;
+  overflow:hidden;
+  background:black;
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:0 15px 40px rgba(0,0,0,0.45);
+}
 
-    .tip-box{
-      margin-top:25px;
-      background:#10192e;
-      border-left:4px solid #4da3ff;
-      padding:18px;
-      border-radius:12px;
-      color:#c9d6f2;
-      line-height:1.7;
-    }
+iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
 
-    .playlist{
-      width:330px;
-      background:#0c1324;
-      border:1px solid rgba(255,255,255,0.08);
-      border-radius:18px;
-      padding:18px;
-      height:fit-content;
-    }
+.controls{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
 
-    .playlist h2{
-      font-size:18px;
-      margin-bottom:20px;
-      color:#ffd54a;
-    }
+button{
+  padding:13px 22px;
+  border:none;
+  border-radius:10px;
+  background:#16213b;
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  transition:0.3s;
+}
 
-    .playlist-item{
-      display:flex;
-      gap:12px;
-      align-items:center;
-      padding:12px;
-      border-radius:12px;
-      cursor:pointer;
-      transition:0.3s;
-      margin-bottom:10px;
-      background:#121b31;
-      border:1px solid transparent;
-    }
+button:hover{
+  background:#2458a6;
+}
 
-    .playlist-item:hover{
-      border-color:#4da3ff;
-      transform:translateY(-2px);
-    }
+.tip-box{
+  margin-top:25px;
+  background:#10192e;
+  border-left:4px solid #4da3ff;
+  padding:18px;
+  border-radius:12px;
+  line-height:1.8;
+  color:#d8e4ff;
+}
 
-    .playlist-item.active{
-      background:#1a2a4a;
-      border-color:#4da3ff;
-    }
+.footer{
+  margin-top:30px;
+  text-align:center;
+  color:#7d8db3;
+  font-size:14px;
+}
 
-    .thumb{
-      width:90px;
-      height:55px;
-      border-radius:8px;
-      overflow:hidden;
-      flex-shrink:0;
-    }
+.playlist{
+  width:340px;
+  background:#0c1324;
+  border-radius:18px;
+  padding:20px;
+  border:1px solid rgba(255,255,255,0.08);
+  height:fit-content;
+}
 
-    .thumb img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-    }
+.playlist h2{
+  color:#ffd54a;
+  margin-bottom:20px;
+  font-size:20px;
+}
 
-    .playlist-title{
-      font-size:13px;
-      line-height:1.5;
-      color:#d9e6ff;
-      font-weight:500;
-    }
+.playlist-item{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  background:#121b31;
+  border-radius:12px;
+  cursor:pointer;
+  margin-bottom:12px;
+  transition:0.3s;
+  border:1px solid transparent;
+}
 
-    .footer{
-      margin-top:30px;
-      text-align:center;
-      color:#7f8fb2;
-      font-size:14px;
-    }
+.playlist-item:hover{
+  border-color:#4da3ff;
+  transform:translateY(-2px);
+}
 
-    @media(max-width:900px){
+.playlist-item.active{
+  background:#1a2a4a;
+  border-color:#4da3ff;
+}
 
-      .container{
-        flex-direction:column;
-      }
+.thumb{
+  width:90px;
+  height:55px;
+  border-radius:8px;
+  overflow:hidden;
+  flex-shrink:0;
+}
 
-      .playlist{
-        width:100%;
-      }
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
 
-      .video-title{
-        font-size:20px;
-      }
+.playlist-title{
+  font-size:13px;
+  color:#d8e4ff;
+  line-height:1.6;
+}
 
-    }
-  </style>
+#subscribePopup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  backdrop-filter:blur(8px);
+}
+
+.popup-box{
+  width:400px;
+  background:#10192e;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.popup-box h2{
+  color:#ffd54a;
+  margin-bottom:15px;
+}
+
+.popup-box p{
+  color:#d8e4ff;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.subscribe-btn{
+  display:block;
+  width:100%;
+  background:#ff0000;
+  color:white;
+  text-decoration:none;
+  padding:14px;
+  border-radius:12px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.unlock-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#2458a6;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media(max-width:900px){
+
+  .container{
+    flex-direction:column;
+  }
+
+  .playlist{
+    width:100%;
+  }
+
+  .video-title{
+    font-size:22px;
+  }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <div class="topbar">
-    <div class="logo">
-      COMPUTER <span>COMMUNICATION NETWORKS LAB</span>
-    </div>
+<div class="topbar">
 
-    <div class="course-badge">
-      CCN Laboratory
-    </div>
+  <div class="logo">
+    COMPUTER <span>COMMUNICATION NETWORKS LAB</span>
   </div>
 
-  <div class="container">
+  <div class="badge">
+    CCN Laboratory
+  </div>
 
-    <div class="player-section">
+</div>
 
-      <div class="video-title" id="videoTitle">
+<div class="container">
+
+  <div class="player-section">
+
+    <div class="video-title" id="videoTitle">
+      Configure Network using Link State Routing Protocol
+    </div>
+
+    <div class="video-container">
+
+      <iframe
+        id="videoPlayer"
+        src="https://www.youtube.com/embed/XHrkx0vvYL4"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+    <div class="controls">
+
+      <button onclick="previousVideo()">
+        ⏮ Previous
+      </button>
+
+      <button onclick="nextVideo()">
+        ⏭ Next
+      </button>
+
+    </div>
+
+    <div class="tip-box">
+
+      <strong>Lab Tip:</strong>
+
+      Practice routing protocol configurations after watching each experiment video for better understanding.
+
+    </div>
+
+    <div class="footer">
+
+      Developed for COMPUTER COMMUNICATION NETWORKS LABORATORY
+
+    </div>
+
+  </div>
+
+  <div class="playlist">
+
+    <h2>Laboratory Playlist</h2>
+
+    <div class="playlist-item active" onclick="loadVideo(0,this)">
+
+      <div class="thumb">
+        <img src="https://img.youtube.com/vi/XHrkx0vvYL4/mqdefault.jpg">
+      </div>
+
+      <div class="playlist-title">
         Configure Network using Link State Routing Protocol
       </div>
 
-      <div class="video-container">
-        <iframe
-          id="videoPlayer"
-          src="https://www.youtube.com/embed/XHrkx0vvYL4"
-          allowfullscreen>
-        </iframe>
+    </div>
+
+    <div class="playlist-item" onclick="loadVideo(1,this)">
+
+      <div class="thumb">
+        <img src="https://img.youtube.com/vi/T9vKUFKoves/mqdefault.jpg">
       </div>
 
-      <div class="controls">
-        <button onclick="previousVideo()">⏮ Previous</button>
-        <button onclick="nextVideo()">⏭ Next</button>
-      </div>
-
-      <div class="tip-box">
-        <strong>Lab Tip:</strong>
-        Practice routing protocol configurations after watching each experiment video for better understanding.
-      </div>
-
-      <div class="footer">
-        Developed for COMPUTER COMMUNICATION NETWORKS LABORATORY
+      <div class="playlist-title">
+        Configure Network using Distance Vector Routing Protocol
       </div>
 
     </div>
 
-    <div class="playlist">
+    <div class="playlist-item" onclick="loadVideo(2,this)">
 
-      <h2>Laboratory Playlist</h2>
-
-      <div class="playlist-item active" onclick="loadVideo(0,this)">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/XHrkx0vvYL4/mqdefault.jpg">
-        </div>
-
-        <div class="playlist-title">
-          Configure Network using Link State Routing Protocol
-        </div>
+      <div class="thumb">
+        <img src="https://img.youtube.com/vi/nfagpwEXMc4/mqdefault.jpg">
       </div>
 
-      <div class="playlist-item" onclick="loadVideo(1,this)">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/T9vKUFKoves/mqdefault.jpg">
-        </div>
-
-        <div class="playlist-title">
-          Configure Network using Distance Vector Routing Protocol
-        </div>
-      </div>
-
-      <div class="playlist-item" onclick="loadVideo(2,this)">
-        <div class="thumb">
-          <img src="https://img.youtube.com/vi/nfagpwEXMc4/mqdefault.jpg">
-        </div>
-
-        <div class="playlist-title">
-          TCP / FTP / HTTP / Email Configuration
-        </div>
+      <div class="playlist-title">
+        TCP / FTP / HTTP / Email Configuration
       </div>
 
     </div>
 
   </div>
 
-  <script>
+</div>
 
-    const videos = [
+<!-- SUBSCRIBE POPUP -->
 
-      {
-        id:"XHrkx0vvYL4",
-        title:"Configure Network using Link State Routing Protocol"
-      },
+<div id="subscribePopup">
 
-      {
-        id:"T9vKUFKoves",
-        title:"Configure Network using Distance Vector Routing Protocol"
-      },
+  <div class="popup-box">
 
-      {
-        id:"nfagpwEXMc4",
-        title:"TCP / FTP / HTTP / Email Configuration"
-      }
+    <h2>Subscribe Required</h2>
 
-    ];
+    <p>
 
-    let currentIndex = 0;
+      Subscribe to Mahaveer Katighar YouTube Channel
+      to continue watching CCN Laboratory videos.
 
-    const player = document.getElementById("videoPlayer");
-    const title = document.getElementById("videoTitle");
+    </p>
 
-    function loadVideo(index, element){
+    <a
+      href="https://www.youtube.com/@mahaveerkatighar?sub_confirmation=1"
+      target="_blank"
+      class="subscribe-btn">
 
-      currentIndex = index;
+      Subscribe Now
 
-      player.src = `https://www.youtube.com/embed/${videos[index].id}`;
+    </a>
 
-      title.innerText = videos[index].title;
+    <button onclick="closePopup()" class="unlock-btn">
 
-      document.querySelectorAll(".playlist-item").forEach(item=>{
-        item.classList.remove("active");
-      });
+      I Have Subscribed
 
-      if(element){
-        element.classList.add("active");
-      }else{
-        document.querySelectorAll(".playlist-item")[index].classList.add("active");
-      }
+    </button>
 
-    }
+  </div>
 
-    function nextVideo(){
+</div>
 
-      currentIndex++;
+<script>
 
-      if(currentIndex >= videos.length){
-        currentIndex = 0;
-      }
+const videos = [
 
-      loadVideo(currentIndex);
+  {
+    id:"XHrkx0vvYL4",
+    title:"Configure Network using Link State Routing Protocol"
+  },
 
-    }
+  {
+    id:"T9vKUFKoves",
+    title:"Configure Network using Distance Vector Routing Protocol"
+  },
 
-    function previousVideo(){
+  {
+    id:"nfagpwEXMc4",
+    title:"TCP / FTP / HTTP / Email Configuration"
+  }
 
-      currentIndex--;
+];
 
-      if(currentIndex < 0){
-        currentIndex = videos.length - 1;
-      }
+let currentIndex = 0;
 
-      loadVideo(currentIndex);
+const player = document.getElementById("videoPlayer");
+const title = document.getElementById("videoTitle");
 
-    }
+function loadVideo(index, element){
 
-  </script>
+  currentIndex = index;
+
+  player.src = `https://www.youtube.com/embed/${videos[index].id}`;
+
+  title.innerText = videos[index].title;
+
+  document.querySelectorAll(".playlist-item").forEach(item=>{
+
+    item.classList.remove("active");
+
+  });
+
+  if(element){
+
+    element.classList.add("active");
+
+  }else{
+
+    document.querySelectorAll(".playlist-item")[index].classList.add("active");
+
+  }
+
+}
+
+function nextVideo(){
+
+  currentIndex++;
+
+  if(currentIndex >= videos.length){
+
+    currentIndex = 0;
+
+  }
+
+  loadVideo(currentIndex);
+
+}
+
+function previousVideo(){
+
+  currentIndex--;
+
+  if(currentIndex < 0){
+
+    currentIndex = videos.length - 1;
+
+  }
+
+  loadVideo(currentIndex);
+
+}
+
+/* SHOW SUBSCRIBE POPUP AFTER 1 MINUTE */
+
+setTimeout(()=>{
+
+  document.getElementById("subscribePopup").style.display = "flex";
+
+},60000);
+
+function closePopup(){
+
+  document.getElementById("subscribePopup").style.display = "none";
+
+}
+
+</script>
 
 </body>
+
 </html>
